@@ -12,26 +12,10 @@ namespace Assignment_2_Group_Project
         private string programName;
 
         //public 
-        public int StudentID
-        {
-            get { return studentID; }
-            set { studentID = value; }
-        }
-        public string StudentName
-        {
-            get { return studentName; }
-            set { studentName = value; }
-        }
-        public string Email
-        {
-            get { return email; }
-            set { email = value; }
-        }
-        public string ProgramName
-        {
-            get { return programName; }
-            set { programName = value; }
-        }
+        public int StudentID {get; return studentID; set; studentID = value }
+        public string StudentName{ get; return studentName; set; studentName = value }
+        public string Email { get; return email; set; email = value }
+        public string ProgramName {get;  return programName;set; programName = value }
 
         List<string> registeredCourses = new List<string>();
         public void DisplayStudentInfo()
