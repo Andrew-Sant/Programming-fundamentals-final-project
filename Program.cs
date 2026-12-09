@@ -1,49 +1,59 @@
+using Assignment_2_Group_Project;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Assignment_2_Group_Project;
+using System.Xml.Linq;
 
 
 List<Student> students = new List<Student>();
-List<Course> courses = new List<Course>();
+List<Courses> courses = new List<Courses>();
+RunMenu(students, courses);
 
 
 //When the user selects option 1, the application should:
-static void registeraStudent()
+static void registeraStudent(List<Student> students)
 {
     //Ask the user to enter a Student ID.
-    //Ask for the student's full name.
     //Ask for the student's email address.
     //Ask for the program name.
-    Console.WriteLine("Enter Your Student ID please. ");
-    Console.WriteLine("Enter Your full Student Name please. ");
-    Console.WriteLine("Enter Your Student Email here please. ");
-    Console.WriteLine("Enter your Program Name Here please. ");
+    int id = ReadInt("Enter Your Student ID please. ");
+    string name = ("Enter Your full Student Name please. ");
+    string email = ("Enter Your Student Email here please. ");
+    string program = ("Enter your Program Name Here please. ");
 
     //Create a new Student object using the constructor.
-    Student newstudent = new Student();
-
+    Student newStudent = new Student(id, name, email, program);
     //Add the object to the students List.
-    students.Add(newstudent);
+    students.Add(newStudent);
     //Display a confirmation message.
     Console.WriteLine("This Student has been successfully registered into the course.");
 }
 
-static void addCourse()
+static void addCourse(List<Courses> courses)
 {
     //Ask for the course code.
     Console.WriteLine("Enter your Course Code here please. ");
     string courseCode = Console.ReadLine();
 
     //check if course code is empty or not
-    if(courseCode is null)
+    if (courseCode == null)
     {
         Console.WriteLine("The Course Code cannot be empty");
         return;
     }
 
     //make sure no duplicates
-    if (courseCode.Equals(courseCode))
+    bool codeTaken = false;
+
+    foreach (Courses c in courses)
+    {
+        if (c.CourseCode.ToLower() == courseCode.ToLower())   // <-- this line
+        {
+            codeTaken = true;
+        }
+    }
+
+    if (codeTaken)
     {
         Console.WriteLine("This Course Code already is taken.");
         return;
@@ -54,7 +64,7 @@ static void addCourse()
     string courseName = Console.ReadLine();
 
     //checking if courses name is empty or not
-    if(courseName is null)
+    if (courseName is null)
     {
         Console.WriteLine("This Course name has to be filled in.");
         return;
@@ -62,13 +72,16 @@ static void addCourse()
     //Ask for the number of credits.
     Console.WriteLine("Enter Number of Credits here please. ");
     //checking if they entered number of credits or not
-    if(credits >= 1 || credits <= 6) 
+    string name = ReadNonEmpty("Enter the course name: ", "course name");
+    int credits = ReadInt("Enter the number of credits (1-6): ");
+
+    if (credits < 1 || credits > 6)
     {
         Console.WriteLine("Credits must be a number between 1 and 6. ");
         return;
     }
     //Create a Course object using the constructor.
-    Courses newCourse = new Courses(courseCode);
+    Courses newCourse = new Courses(courseCode, name, credits);
     //Add the course object to the courses List.
     courses.Add(newCourse);
     //Display a confirmation message.
